@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://oussama.com/hotel/soap"
+           targetNamespace="http://oussama.com/hotel/soap"
+           elementFormDefault="qualified">
+
+    <xs:element name="getReservationRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getReservationResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="reservation" type="tns:reservation" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="createReservationRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="clientId" type="xs:long"/>
+                <xs:element name="chambreId" type="xs:long"/>
+                <xs:element name="dateDebut" type="xs:string"/>
+                <xs:element name="dateFin" type="xs:string"/>
+                <xs:element name="preferences" type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="createReservationResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="reservation" type="tns:reservation" minOccurs="0"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="reservation">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="clientId" type="xs:long"/>
+            <xs:element name="clientNom" type="xs:string"/>
+            <xs:element name="chambreId" type="xs:long"/>
+            <xs:element name="chambreType" type="xs:string"/>
+            <xs:element name="dateDebut" type="xs:string"/>
+            <xs:element name="dateFin" type="xs:string"/>
+            <xs:element name="preferences" type="xs:string" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>

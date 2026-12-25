@@ -1,0 +1,33 @@
+type Reservation {
+  id: ID
+  clientId: Int
+  clientNom: String
+  clientPrenom: String
+  clientEmail: String
+  clientTelephone: String
+  chambreId: Int
+  chambreType: String
+  chambrePrix: Float
+  dateDebut: String
+  dateFin: String
+  preferences: String
+}
+
+input ReservationInput {
+  clientId: Int
+  chambreId: Int
+  dateDebut: String
+  dateFin: String
+  preferences: String
+}
+
+type Query {
+  reservations: [Reservation]
+  reservation(id: ID): Reservation
+}
+
+type Mutation {
+  createReservation(input: ReservationInput): Reservation
+  updateReservation(id: ID, input: ReservationInput): Reservation
+  deleteReservation(id: ID): Boolean
+}

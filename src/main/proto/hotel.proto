@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.oussama.hotel.grpc.generated";
+option java_outer_classname = "HotelProto";
+
+package hotel;
+
+message ReservationRequest {
+  int64 id = 1;
+}
+
+message CreateReservationRequest {
+  int64 client_id = 1;
+  int64 chambre_id = 2;
+  string date_debut = 3;
+  string date_fin = 4;
+  string preferences = 5;
+}
+
+message ReservationReply {
+  int64 id = 1;
+  int64 client_id = 2;
+  string client_nom = 3;
+  int64 chambre_id = 4;
+  string chambre_type = 5;
+  string date_debut = 6;
+  string date_fin = 7;
+  string preferences = 8;
+}
+
+message DeleteReply {
+  bool deleted = 1;
+}
+
+service HotelService {
+  rpc GetReservation (ReservationRequest) returns (ReservationReply);
+  rpc CreateReservation (CreateReservationRequest) returns (ReservationReply);
+  rpc DeleteReservation (ReservationRequest) returns (DeleteReply);
+}
